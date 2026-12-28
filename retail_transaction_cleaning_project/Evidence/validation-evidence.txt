@@ -1,0 +1,19 @@
+VALIDATION EVIDENCE SUMMARY
+==========================
+
+T01 - Normal input
+Expected: 483 accepted rows, no invalid dates, no missing unit_price, no duplicate order IDs.
+Observed: 483 rows; missing unit_price=0; invalid dates=0; duplicate order IDs=0; sales_amount nulls=0.
+Result: PASS
+
+T02 - Missing or empty input
+Expected: Empty input is detected and rejected safely.
+Observed: Handled safely: Input contains no transaction records.
+Result: PASS
+
+T03 - Constraint violation
+Expected: Invalid dates and missing unit_price rows are quarantined.
+Observed: Quarantine contains 17 rows; invalid-date rows=10; missing-price rows=8; clean CSV has 0 invalid dates and 0 missing prices.
+Result: PASS
+
+Supporting files: retail-sales-clean.csv, quarantined-records.csv, quality-log.csv, validation-results.csv.

@@ -1,0 +1,12 @@
+log_id,check,observed_value,result,decision,evidence_or_method
+Q01,Input rows,525,525 rows received,No change,Source dataset row count
+Q02,Exact duplicate rows,25,25 exact duplicate rows,Removed duplicate copies; kept first occurrence,Compared complete rows across all 8 columns
+Q03,Rows after exact duplicate removal,500,500 unique rows,Used as basis for date and price checks,525 - 25 = 500
+Q04,Invalid dates after deduplication,10,10 rows,Quarantined; no date guessed or repaired,Strict YYYY-MM-DD parse
+Q05,Missing unit_price after deduplication,8,8 rows,Quarantined; no price imputed,Null unit_price check
+Q06,Rows with both invalid date and missing unit_price,1,1 row,Counted once in quarantine total,Overlap of issue flags
+Q07,Total quarantined rows,17,17 rows,Saved separately in quarantined-records.csv,Invalid date OR missing unit_price
+Q08,Accepted clean rows,483,483 rows,Written to clean CSV,500 - 17 = 483
+Q09,Duplicate order IDs after exact duplicate removal,0,0 remaining duplicate order IDs,No distinct records removed by order ID alone,Checked order_id uniqueness after deduplication
+Q10,Category labels,Whitespace/case variants found,Standardized to trimmed title case,Trimmed spaces and applied title case,Examples: 'home ' -> 'Home'; 'office ' -> 'Office'
+Q11,Sales amount,Derived field,quantity × unit_price for returned=0; 0 for returned=1,Added sales_amount column,Calculated only for accepted valid records
