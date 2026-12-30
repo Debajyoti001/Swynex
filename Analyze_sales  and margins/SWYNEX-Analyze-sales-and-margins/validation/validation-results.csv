@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,valid=483; net_sales=699180.00; gross_profit=244662.88,valid=483; net_sales=699180.00; gross_profit=244662.88,PASS,Excel formulas vs separate pandas calculation; output/sales-margin-analysis.xlsx
+T02,Missing price,missing_price=8; net_sales=698700.00,missing_price=8; net_sales=698700.00,PASS,Price blanked for ORD-0015; validation/T02-missing-price.xlsx
+T02b,Empty input,input_rows=0; net_sales=0; margin=N/A,input_rows=0; net_sales=0; margin=N/A,PASS,validation/T02b-empty.xlsx
+T03,Constraint violation (quantity -5),violations=1; net_sales=698700.00,violations=1; net_sales=698700.00,PASS,Quantity changed for ORD-0015; validation/T03-negative-quantity.xlsx
